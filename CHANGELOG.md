@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Updated the `mcp` extra floor to `mcp>=1.30.0` (was `>=1.28.1`). The 1.30.0 release patches the OAuth credential-disclosure, bearer-token confusion, cross-origin redirect, and `$ref` validation advisories (CVE-2026-115563 and related) affecting the 1.x line. The `<2` upper bound is unchanged.
+- Refreshed `packages/core/uv.lock` to pick up the patched transitive dependencies: `pyjwt` 2.13.0 -> 2.15.1, `urllib3` 2.7.0 -> 2.8.1, `certifi` 2026.6.17 -> 2026.11.20.
+
+### Fixed
+
+- CI synced only the `dev` extra, so `tests/mcp/` failed at collection with `ModuleNotFoundError: No module named 'mcp'`. CI now syncs `--extra=dev --extra=mcp`. The `gui` extra is not required: `tests/gui/` mocks kivy out of `sys.modules`.
+- The repo-root `ruff` and `mypy` steps resolved their tools against a non-existent root project. They now run with `--project packages/core`, and `mypy` is passed `--config-file packages/core/pyproject.toml` so the `[tool.mypy]` section (and its `kivy.*` overrides) is applied.
+- Dependabot was pointed at the repository root, which has had no `pyproject.toml`/`uv.lock` since the v0.8.0 consolidation. Every run failed with `dependency_file_not_found: No files found in /`, which also left stale root-manifest security alerts open. It now targets `/packages/core`.
+- Documented validation commands in `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, and `.github/*-instructions.md` now match the actual working project layout.
+
 ## 0.8.0 — Single-wheel consolidation
 
 ### Breaking changes

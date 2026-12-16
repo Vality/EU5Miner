@@ -18,7 +18,8 @@ Clone the umbrella and sync once:
 ```bash
 git clone https://github.com/Vality/EU5Miner.git
 cd EU5Miner
-uv sync --extra=dev
+# The Python project lives in packages/core; there is no root project.
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 ```
 
 A Windows setup script is provided at `scripts/setup-centralized-uv.ps1` for users who prefer a centralized venv under `%USERPROFILE%/.venvs/EU5Miner`.
@@ -28,17 +29,18 @@ A Windows setup script is provided at `scripts/setup-centralized-uv.ps1` for use
 Run these before opening a pull request:
 
 ```bash
-# Sync everything
-uv sync --extra=dev
+# Sync everything (the project lives in packages/core; the mcp extra is
+# required by tests/mcp/, which imports the `mcp` package)
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 
 # Test the package
 cd packages/core && uv run pytest
 
 # Lint everything
-uv run ruff check .
+(cd packages/core && uv run ruff check ../..)
 
 # Type check the package
-uv run mypy packages/core/src
+(cd packages/core && uv run mypy src)
 
 # Build the wheel
 (cd packages/core && uv build)

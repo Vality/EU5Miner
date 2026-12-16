@@ -37,7 +37,7 @@ Run these required baseline checks before closing substantial work. Run
 them within the single `packages/core/` project:
 
 ```powershell
-(cd packages/core && uv sync --extra=dev)
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 uv run pytest
 uv run ruff check .
 uv run mypy src

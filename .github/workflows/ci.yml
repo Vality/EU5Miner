@@ -29,17 +29,23 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Sync workspace + member extras
-        run: (cd packages/core && uv sync --extra=dev)
+        # The test suite includes tests/mcp/, which imports the `mcp` package.
+        # The `gui` extra is not needed: tests/gui/ mocks kivy out of sys.modules.
+        run: (cd packages/core && uv sync --extra=dev --extra=mcp)
 
       - name: Run ${{ matrix.member }} tests
         working-directory: packages/${{ matrix.member }}
         run: uv run pytest
 
       - name: Ruff (full repo)
-        run: uv run ruff check .
+        # The repo root has no pyproject.toml/uv.lock, so `uv run` has no project
+        # to resolve tools from. Point it at the single project explicitly.
+        run: uv run --project packages/core ruff check .
 
       - name: mypy on ${{ matrix.member }}
-        run: uv run mypy packages/${{ matrix.member }}/src
+        # --config-file is required: mypy would otherwise not pick up the
+        # [tool.mypy] section (and its kivy.* overrides) from packages/core.
+        run: uv run --project packages/core mypy --config-file packages/core/pyproject.toml packages/${{ matrix.member }}/src
 
   build:
     runs-on: ubuntu-latest
