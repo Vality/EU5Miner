@@ -33,7 +33,8 @@ Without the matching extra, the corresponding submodule will raise an `ImportErr
 ```bash
 git clone https://github.com/Vality/EU5Miner.git
 cd EU5Miner
-uv sync --extra=dev
+# The Python project lives in packages/core; there is no root project.
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 cd packages/core
 uv run pytest
 uv run ruff check .

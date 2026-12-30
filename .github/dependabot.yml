@@ -1,7 +1,12 @@
 version: 2
 updates:
+  # The single Python project lives in packages/core (there is no root
+  # pyproject.toml / uv.lock since the v0.8.0 single-wheel consolidation).
+  # Pointing this at "/" made Dependabot fail with
+  # "dependency_file_not_found: No files found in /" and left stale
+  # root-manifest security alerts open.
   - package-ecosystem: "uv"
-    directory: "/"
+    directory: "/packages/core"
     schedule:
       interval: "weekly"
     labels:

@@ -30,6 +30,7 @@ Start with:
 Run these required baseline checks before closing substantial work:
 
 ```bash
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 uv run pytest
 uv run ruff check .
 uv run mypy src

@@ -12,17 +12,18 @@
 ## Commands
 
 ```bash
-# Sync everything
-uv sync --extra=dev
+# Sync everything (the project lives in packages/core; the mcp extra is
+# required by tests/mcp/, which imports the `mcp` package)
+(cd packages/core && uv sync --extra=dev --extra=mcp)
 
 # Test everything
 cd packages/core && uv run pytest
 
 # Lint everything
-uv run ruff check .
+(cd packages/core && uv run ruff check ../..)
 
 # Type check
-uv run mypy packages/core/src
+(cd packages/core && uv run mypy src)
 
 # Build the wheel
 (cd packages/core && uv build --out-dir $PWD/dist)
